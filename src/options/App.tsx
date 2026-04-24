@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { StoredConfig, AIModelConfig, TranslationConfig } from '../types';
 
 const AI_PROVIDERS = [

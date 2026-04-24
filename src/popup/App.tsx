@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { StoredConfig, TranslationConfig, AIModelConfig } from '../types';
+import { useState, useEffect } from 'react';
+import { StoredConfig, TranslationConfig } from '../types';
 
 const LANGUAGES = [
   { value: 'zh-CN', label: '简体中文' },

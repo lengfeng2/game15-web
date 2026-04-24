@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve, dirname } from 'path';
-import { existsSync, mkdirSync, copyFileSync, readdirSync, lstatSync } from 'fs';
+import { existsSync, mkdirSync, copyFileSync, readdirSync, lstatSync, rmSync, renameSync } from 'fs';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -29,6 +29,32 @@ function copyDirectory(src: string, dest: string): void {
   });
 }
 
+function fixHtmlPaths() {
+  const srcPopupHtml = resolve(outDir, 'src', 'popup', 'index.html');
+  const srcOptionsHtml = resolve(outDir, 'src', 'options', 'index.html');
+  const destPopupHtml = resolve(outDir, 'popup', 'index.html');
+  const destOptionsHtml = resolve(outDir, 'options', 'index.html');
+  const srcDir = resolve(outDir, 'src');
+
+  if (existsSync(srcPopupHtml)) {
+    if (!existsSync(resolve(outDir, 'popup'))) {
+      mkdirSync(resolve(outDir, 'popup'), { recursive: true });
+    }
+    copyFileSync(srcPopupHtml, destPopupHtml);
+  }
+
+  if (existsSync(srcOptionsHtml)) {
+    if (!existsSync(resolve(outDir, 'options'))) {
+      mkdirSync(resolve(outDir, 'options'), { recursive: true });
+    }
+    copyFileSync(srcOptionsHtml, destOptionsHtml);
+  }
+
+  if (existsSync(srcDir)) {
+    rmSync(srcDir, { recursive: true, force: true });
+  }
+}
+
 function copyExtensionFiles() {
   return {
     name: 'copy-extension-files',
@@ -40,6 +66,8 @@ function copyExtensionFiles() {
       if (existsSync(publicDir)) {
         copyDirectory(publicDir, outDir);
       }
+
+      fixHtmlPaths();
     },
   };
 }

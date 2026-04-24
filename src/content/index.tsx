@@ -3,7 +3,6 @@ import { ImmersionTranslator } from './core/immersionTranslator';
 import { SelectionTranslator } from './core/selectionTranslator';
 import { PdfTranslator } from './core/pdfTranslator';
 import { getStoredConfig } from '../utils/storage';
-import { DEFAULT_TRANSLATION_CONFIG } from '../types';
 
 let immersionTranslator: ImmersionTranslator | null = null;
 let selectionTranslator: SelectionTranslator | null = null;
@@ -35,7 +34,7 @@ function setupMessageListener(): void {
   });
 }
 
-async function handleMessage(message: any, sender: chrome.runtime.MessageSender, sendResponse: (response?: any) => void) {
+async function handleMessage(message: any, _sender: chrome.runtime.MessageSender, sendResponse: (response?: any) => void) {
   try {
     switch (message.type) {
       case 'TRANSLATE_PAGE': {

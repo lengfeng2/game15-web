@@ -1,5 +1,3 @@
-import { TranslationResult } from '../../types';
-
 export class PdfTranslator {
   private isPdfPage: boolean = false;
   private container: HTMLDivElement | null = null;
@@ -152,7 +150,7 @@ export class PdfTranslator {
       <div id="translated-content" style="padding: 20px; line-height: 1.8; font-size: 16px; color: #1a73e8;">
     `;
 
-    this.pdfText.forEach((p, index) => {
+    this.pdfText.forEach((_p, index) => {
       html += `
         <div id="para-${index}" style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dashed #e0e0e0;">
           <div style="font-size: 12px; color: #999; margin-bottom: 5px;">段落 ${index + 1}</div>
@@ -169,7 +167,7 @@ export class PdfTranslator {
   }
 
   private async translateAllPdf(): Promise<void> {
-    const translateBtn = document.getElementById('translate-all-pdf');
+    const translateBtn = document.getElementById('translate-all-pdf') as HTMLButtonElement | null;
     if (translateBtn) {
       translateBtn.textContent = '翻译中...';
       translateBtn.disabled = true;

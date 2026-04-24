@@ -1,6 +1,6 @@
 import { getStoredConfig, setStoredConfig } from '../utils/storage';
 import { Message, StoredConfig } from '../types';
-import { translateText, translateWord, playAudio } from '../services/translationService';
+import { translateText, playAudio } from '../services/translationService';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.create({
@@ -41,7 +41,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
             payload: {
               original: info.selectionText,
               translated: result.translated,
-              rect: info.viewType ? undefined : undefined,
             },
           });
         } catch (error) {
@@ -78,7 +77,7 @@ chrome.runtime.onMessage.addListener((message: Message, sender, sendResponse) =>
   return true;
 });
 
-async function handleMessage(message: Message, sender: chrome.runtime.MessageSender, sendResponse: (response?: any) => void) {
+async function handleMessage(message: Message, _sender: chrome.runtime.MessageSender, sendResponse: (response?: any) => void) {
   try {
     switch (message.type) {
       case 'GET_CONFIG': {

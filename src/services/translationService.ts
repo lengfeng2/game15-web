@@ -70,15 +70,7 @@ class AITranslationProvider implements TranslationProvider {
 ${text}`;
   }
 
-  private buildWordPrompt(word: string, targetLang: string): string {
-    const langNames: Record<string, string> = {
-      'zh-CN': '简体中文',
-      'zh-TW': '繁体中文',
-      'en': '英语',
-    };
-
-    const targetName = langNames[targetLang] || targetLang;
-
+  private buildWordPrompt(word: string, _targetLang: string): string {
     return `请查询单词"${word}"的详细释义，以JSON格式返回，包含以下字段：
 - word: 单词本身
 - phonetic: 音标（如果有）

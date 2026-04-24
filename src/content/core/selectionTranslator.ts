@@ -5,7 +5,6 @@ export class SelectionTranslator {
   private floatBtn: HTMLButtonElement | null = null;
   private selectionText: string = '';
   private selectionRect: DOMRect | null = null;
-  private isPopupVisible: boolean = false;
 
   constructor() {
     this.setupEventListeners();
@@ -155,7 +154,6 @@ export class SelectionTranslator {
 
     this.positionPopup();
     this.popup.style.display = 'block';
-    this.isPopupVisible = true;
   }
 
   private showTextTranslationPopup(result: TranslationResult): void {
@@ -184,7 +182,6 @@ export class SelectionTranslator {
     this.setupPopupEvents(result);
     this.positionPopup();
     this.popup.style.display = 'block';
-    this.isPopupVisible = true;
   }
 
   private showWordTranslationPopup(result: WordTranslation): void {
@@ -228,7 +225,6 @@ export class SelectionTranslator {
     this.setupWordPopupEvents(result);
     this.positionPopup();
     this.popup.style.display = 'block';
-    this.isPopupVisible = true;
   }
 
   private showErrorPopup(message: string): void {
@@ -250,7 +246,6 @@ export class SelectionTranslator {
     this.popup.querySelector('[data-action="close"]')?.addEventListener('click', () => this.hidePopup());
     this.positionPopup();
     this.popup.style.display = 'block';
-    this.isPopupVisible = true;
   }
 
   private ensurePopup(): void {
@@ -316,7 +311,6 @@ export class SelectionTranslator {
     if (this.popup) {
       this.popup.style.display = 'none';
     }
-    this.isPopupVisible = false;
   }
 
   private escapeHtml(text: string): string {

@@ -154,9 +154,10 @@ export class ImmersionTranslator {
 
   private isVisible(element: Element): boolean {
     const style = window.getComputedStyle(element);
+    const htmlElement = element as HTMLElement;
     return style.display !== 'none' && 
            style.visibility !== 'hidden' && 
-           element.offsetHeight > 0;
+           htmlElement.offsetHeight > 0;
   }
 
   private extractText(element: Element): string {
