@@ -1,0 +1,225 @@
+.immersive-translate-wrapper {
+  position: relative;
+}
+
+.immersive-translate-translation {
+  color: #666;
+  font-size: 0.95em;
+  line-height: 1.6;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(245, 245, 245, 0.8);
+  border-left: 3px solid #4a90d9;
+  border-radius: 0 4px 4px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.immersive-translate-side-by-side {
+  display: flex;
+  gap: 20px;
+}
+
+.immersive-translate-side-by-side .immersive-translate-original,
+.immersive-translate-side-by-side .immersive-translate-translation {
+  flex: 1;
+}
+
+.immersive-translate-side-by-side .immersive-translate-translation {
+  margin-top: 0;
+  border-left: none;
+  border-radius: 4px;
+  background: rgba(240, 248, 255, 0.9);
+}
+
+.immersive-translate-popup {
+  position: fixed;
+  z-index: 2147483647;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.immersive-translate-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+  border-radius: 8px 8px 0 0;
+}
+
+.immersive-translate-popup-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.immersive-translate-popup-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: #999;
+  transition: all 0.2s;
+}
+
+.immersive-translate-popup-close:hover {
+  background: #e0e0e0;
+  color: #666;
+}
+
+.immersive-translate-popup-body {
+  padding: 14px;
+}
+
+.immersive-translate-original-text {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #e0e0e0;
+  line-height: 1.6;
+}
+
+.immersive-translate-translated-text {
+  font-size: 14px;
+  color: #1a73e8;
+  line-height: 1.6;
+}
+
+.immersive-translate-popup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+  border-radius: 0 0 8px 8px;
+}
+
+.immersive-translate-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.immersive-translate-btn-primary {
+  background: #1a73e8;
+  color: #fff;
+}
+
+.immersive-translate-btn-primary:hover {
+  background: #1557b0;
+}
+
+.immersive-translate-btn-secondary {
+  background: #f0f0f0;
+  color: #555;
+}
+
+.immersive-translate-btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.immersive-translate-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.immersive-translate-loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f0f0f0;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: immersive-spin 0.8s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes immersive-spin {
+  to { transform: rotate(360deg); }
+}
+
+.immersive-translate-word-meanings {
+  margin-top: 10px;
+}
+
+.immersive-translate-word-meaning {
+  margin-bottom: 8px;
+}
+
+.immersive-translate-pos {
+  font-style: italic;
+  color: #1a73e8;
+  font-weight: 500;
+  margin-right: 8px;
+}
+
+.immersive-translate-definitions {
+  color: #333;
+  font-size: 13px;
+}
+
+.immersive-translate-phonetic {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.immersive-translate-float-btn {
+  position: fixed;
+  z-index: 2147483646;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(26, 115, 232, 0.3);
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+.immersive-translate-float-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 15px rgba(26, 115, 232, 0.4);
+}
+
+.immersive-translate-pdf-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.immersive-translate-pdf-panel {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+}
+
+.immersive-translate-pdf-divider {
+  width: 4px;
+  background: #e0e0e0;
+  cursor: col-resize;
+}
